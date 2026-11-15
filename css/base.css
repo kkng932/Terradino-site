@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Base — 디자인 토큰, 리셋, 공통 타이포그래피
+   ========================================================================== */
+
+@font-face {
+  font-family: "DinoFont";
+  src: url("../assets/fonts/DinoFont.ttf") format("truetype");
+  font-display: swap;
+}
+
+:root {
+  /* 색상 — 노아 외곽선 갈색을 기본 잉크로 사용 */
+  --color-ink: #6d5945;
+  --color-ink-muted: #7a634f;
+  --color-leaf: #3f7a3a;
+  --color-white: #fff;
+
+  --color-wall: #bee8f4;
+  --color-wall-low: #a9e4ed;
+  --color-shelf: #9ad2db;
+
+  --color-line: #ddd7d1;
+  --color-line-strong: #d3ccc5;
+  --color-line-dashed: #c8c1ba;
+
+  --color-mint: #eef7f1;       /* 표 머리칸, 카드 제목 */
+  --color-sprout: #e3f7d2;     /* 칩, 해결 뱃지 */
+  --color-sky-tint: #eff8fb;   /* Scope 도식 배경 */
+  --color-gray-tint: #edeef0;  /* 문제 뱃지 */
+
+  --color-board: #d7af73;
+  --color-board-light: #e3c79c;
+  --color-board-edge: #9b7b5c;
+
+  /* 글꼴 */
+  --font-sans: "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --font-dino: "DinoFont", var(--font-sans);
+
+  /* 모션 */
+  --ease-tank: cubic-bezier(0.6, 0, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-wall);
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--color-ink);
+}
+
+a:hover {
+  color: var(--color-leaf);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-leaf);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

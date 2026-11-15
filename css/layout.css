@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Layout — 고정 화면(stage), 실험실 배경, 클립보드, 테라리움
+   화면 상태는 .stage[data-phase="egg | hatching | done"]으로 전환한다.
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--color-wall);
+}
+
+/* 실험실 배경
+   ========================================================================== */
+
+.lab__shelf,
+.lab__wall-low,
+.lab__prop {
+  position: absolute;
+}
+
+.lab__shelf {
+  left: 0;
+  right: 0;
+  height: max(8px, 1.2vh);
+  background: var(--color-shelf);
+}
+
+.lab__shelf--top    { top: 40vh; }
+.lab__shelf--bottom { top: 60vh; }
+
+.lab__wall-low {
+  left: 0;
+  right: 0;
+  top: calc(60vh + max(8px, 1.2vh));
+  bottom: 0;
+  background: var(--color-wall-low);
+}
+
+.lab__prop--notice {
+  left: 4vw;
+  top: 13vh;
+  width: clamp(120px, 14vw, 230px);
+}
+
+.lab__prop--beaker {
+  right: 6vw;
+  bottom: 60vh;
+  width: clamp(48px, 5.5vw, 92px);
+}
+
+.lab__prop--flasks-left {
+  left: 3vw;
+  bottom: 40vh;
+  width: clamp(90px, 10vw, 170px);
+}
+
+.lab__prop--flasks-right {
+  right: 30vw;
+  bottom: 40vh;
+  width: clamp(70px, 7vw, 120px);
+  transform: scaleX(-1);
+}
+
+/* 클립보드
+   ========================================================================== */
+
+.board {
+  position: absolute;
+  top: 72px;
+  bottom: 4vh;
+  left: max(20px, 4vw);
+  width: min(820px, calc(100% - 330px - 12vw));
+  border-radius: 28px;
+  background: linear-gradient(var(--color-board-light), var(--color-board) 28%);
+  box-shadow: 0 7px 0 var(--color-board-edge);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
+}
+
+.stage[data-phase="done"] .board {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.board__clip {
+  position: absolute;
+  top: -67px;
+  left: 50%;
+  z-index: 2;
+  width: 205px;
+  height: 105px;
+  margin-left: -102px;
+  pointer-events: none;
+}
+
+.board__paper {
+  position: absolute;
+  inset: 20px 20px 26px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-white);
+  box-shadow: 3px 3px 0 rgba(193, 157, 102, 0.55);
+}
+
+.board__paper::-webkit-scrollbar {
+  width: 8px;
+}
+
+.board__paper::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgba(109, 89, 69, 0.25);
+}
+
+/* 종이 안 문서 레이아웃 */
+.paper {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  max-width: 776px; /* 본문 폭 720px + 좌우 여백 */
+  margin: 0 auto;
+  padding: 56px 28px;
+}
+
+.paper__main {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* 알 화면 안내 문구
+   ========================================================================== */
+
+.intro {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(8vh + min(420px, 56vh) + 18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.stage[data-phase="done"] .intro {
+  display: none;
+}
+
+.intro__code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: #4f6e75;
+}
+
+.intro__title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.intro__hint {
+  font-size: 16px;
+}
+
+.tap-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tap-dots__dot {
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--color-ink);
+  border-radius: 50%;
+}
+
+.tap-dots__dot.is-filled {
+  background: var(--color-ink);
+}
+
+/* 테라리움
+   알 화면에서는 가운데 큰 자리만 차지하고(유리·흙 없음),
+   부화가 끝나면 오른쪽으로 이동하면서 흙 → 유리 순서로 나타난다.
+   ========================================================================== */
+
+.tank {
+  position: absolute;
+  bottom: 8vh;
+  left: calc(50% - min(460px, 90vw) / 2);
+  width: min(460px, 90vw);
+  height: min(420px, 56vh);
+  container-type: inline-size;
+  transition:
+    left 0.9s var(--ease-tank),
+    width 0.9s var(--ease-tank),
+    height 0.9s var(--ease-tank),
+    bottom 0.9s var(--ease-tank);
+}
+
+.stage[data-phase="done"] .tank {
+  left: calc(100% - 300px - 5vw);
+  width: 300px;
+  height: min(460px, 70vh);
+}
+
+.tank__inner,
+.tank__glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 45% 45% 18% 18% / 30% 30% 12% 12%;
+}
+
+.tank__inner {
+  overflow: hidden;
+  background: rgba(228, 250, 255, 0.5);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+
+.tank__ground {
+  position: absolute;
+  left: -20%;
+  bottom: -16.29cqw;
+  width: 140%;
+  max-width: none;
+}
+
+.tank__glass {
+  z-index: 1;
+  border: 5px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 3px #acdde7, inset 0 0 0 3px #cbeff6;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-60px) scale(1.06);
+}
+
+.tank__hint {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: -20px;
+  right: -20px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.stage[data-phase="done"] .tank__inner {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.3s ease 0.9s, transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1) 0.9s;
+}
+
+.stage[data-phase="done"] .tank__glass {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.25s ease 1.2s, transform 0.5s var(--ease-bounce) 1.2s;
+}
+
+.stage[data-phase="done"] .tank__hint {
+  opacity: 1;
+  transition: opacity 0.4s ease 1.7s;
+}
+
+/* 모바일 — 부화 후에는 테라리움을 숨기고 클립보드만 보여준다
+   ========================================================================== */
+
+@media (max-width: 860px) {
+  .board {
+    top: 76px;
+    left: 10px;
+    right: 10px;
+    bottom: 12px;
+    width: auto;
+  }
+
+  .board__clip {
+    top: -71px;
+  }
+
+  .board__paper {
+    inset: 16px 12px 20px;
+  }
+
+  .paper,
+  .paper__main {
+    gap: 40px;
+  }
+
+  .paper {
+    padding: 40px 16px;
+  }
+
+  .stage[data-phase="done"] .tank {
+    display: none;
+  }
+}

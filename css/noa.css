@@ -1,0 +1,265 @@
+/* ==========================================================================
+   Noa — 알, 노아 리그(파츠 조립), 말풍선, 애니메이션
+   리그 파츠 좌표는 js/noa/rig-data.js에 있고, 여기서는 움직임만 정의한다.
+   ========================================================================== */
+
+/* 알
+   ========================================================================== */
+
+.egg {
+  position: absolute;
+  bottom: 22cqw;
+  left: 50%;
+  width: 24cqw;
+  margin-left: -12cqw;
+}
+
+.stage[data-phase="done"] .egg {
+  display: none;
+}
+
+.egg__button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+}
+
+.egg__button img {
+  width: 100%;
+  height: auto;
+}
+
+.egg__button.is-breathing    { animation: egg-breathe 3.2s ease-in-out infinite; }
+.egg__button.is-wiggle-left  { animation: egg-wiggle-left 0.55s ease-in-out; transform-origin: 50% 90%; }
+.egg__button.is-wiggle-right { animation: egg-wiggle-right 0.55s ease-in-out; transform-origin: 50% 90%; }
+.egg__button.is-wiggle-fast  { animation: egg-wiggle-fast 0.2s linear 6; transform-origin: 50% 90%; }
+
+.stage[data-phase="hatching"] .egg__button {
+  animation: egg-pop 0.9s ease-in forwards;
+}
+
+@keyframes egg-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50%      { transform: scale(0.99, 1.035); }
+}
+
+@keyframes egg-wiggle-left {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(-12deg); }
+  40% { transform: rotate(10deg); }
+  60% { transform: rotate(-7deg); }
+  80% { transform: rotate(4deg); }
+}
+
+@keyframes egg-wiggle-right {
+  0%, 100% { transform: rotate(0); }
+  20% { transform: rotate(12deg); }
+  40% { transform: rotate(-10deg); }
+  60% { transform: rotate(7deg); }
+  80% { transform: rotate(-4deg); }
+}
+
+@keyframes egg-wiggle-fast {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-11deg); }
+  75% { transform: rotate(11deg); }
+}
+
+@keyframes egg-pop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.12, 0.9); }
+  60%  { transform: scale(0.95, 1.08); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+/* 노아
+   상태: data-mode="idle | walk", data-facing="left | right"
+   ========================================================================== */
+
+.noa {
+  position: absolute;
+  bottom: 22cqw;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+
+.stage[data-phase="egg"] .noa {
+  display: none;
+}
+
+.stage[data-phase="hatching"] .noa__body {
+  animation: noa-rise 0.7s cubic-bezier(0.2, 1.6, 0.4, 1) 0.5s both;
+}
+
+.noa__button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.noa[data-mode="walk"][data-facing="right"] .noa__flip {
+  transform: scaleX(-1);
+}
+
+.noa[data-mode="walk"] .rig-box--idle,
+.noa[data-mode="idle"] .rig-box--walk {
+  display: none;
+}
+
+.noa__shadow {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 84px;
+  height: 16px;
+  margin-left: -42px;
+  border-radius: 50%;
+  background: rgba(109, 89, 69, 0.16);
+  opacity: 0;
+}
+
+.stage[data-phase="done"] .noa__shadow {
+  opacity: 1;
+  transition: opacity 0.3s ease 1.6s;
+}
+
+@keyframes noa-rise {
+  0%   { transform: translateY(30px) scale(0.4); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* 리그 — 원본 해상도로 조립한 뒤 --rig-scale로 축소
+   ========================================================================== */
+
+.rig-box {
+  --rig-scale: 0.32;
+
+  position: relative;
+  width: calc(var(--rig-width) * var(--rig-scale));
+  height: calc(var(--rig-height) * var(--rig-scale));
+}
+
+.rig {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--rig-width);
+  height: var(--rig-height);
+  transform: scale(var(--rig-scale));
+  transform-origin: left bottom;
+}
+
+.rig__layer {
+  position: absolute;
+}
+
+.rig__layer--group {
+  inset: 0;
+}
+
+.rig__layer img {
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Idle (정면) */
+.anim-idle-bob    { animation: idle-bob 2.4s ease-in-out infinite; }
+.anim-idle-breath { animation: idle-breath 2.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.anim-idle-tail   { animation: idle-tail 2.4s ease-in-out infinite; }
+.anim-blink       { animation: blink 4.2s infinite; transform-origin: 50% 50%; }
+
+/* Walk (측면) */
+.anim-walk-bob      { animation: walk-bob 0.34s ease-in-out infinite; }
+.anim-walk-nod      { animation: walk-nod 0.68s ease-in-out infinite; }
+.anim-walk-tail     { animation: walk-tail 0.68s ease-in-out infinite; }
+.anim-walk-step     { animation: walk-step 0.68s ease-in-out infinite; }
+.anim-walk-step-alt { animation: walk-step 0.68s ease-in-out -0.34s infinite; }
+
+@keyframes idle-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+
+@keyframes idle-breath {
+  0%, 100% { transform: scaleY(1); }
+  50%      { transform: scaleY(1.02); }
+}
+
+@keyframes idle-tail {
+  0%, 100% { transform: rotate(0); }
+  50%      { transform: rotate(-7deg); }
+}
+
+@keyframes blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94%           { transform: scaleY(0.1); }
+}
+
+@keyframes walk-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
+}
+
+@keyframes walk-nod {
+  0%, 100% { transform: rotate(-2deg); }
+  50%      { transform: rotate(2deg); }
+}
+
+@keyframes walk-tail {
+  0%, 100% { transform: rotate(6deg); }
+  50%      { transform: rotate(-6deg); }
+}
+
+@keyframes walk-step {
+  0%, 100% { transform: rotate(16deg); }
+  50%      { transform: rotate(-16deg); }
+}
+
+/* 말풍선
+   ========================================================================== */
+
+.speech {
+  position: absolute;
+  bottom: 114px;
+  left: 50%;
+  z-index: 3;
+  width: 200px;
+  height: 37px;
+  margin-left: -100px;
+}
+
+.speech__bg {
+  width: 200px;
+  height: 37px;
+}
+
+.speech__text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 28px;
+  font-family: var(--font-dino);
+  font-size: 17px;
+  line-height: 28px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* 대답을 기다리는 동안 . → .. → ... (첫 점 위치 고정) */
+.speech__text.is-thinking {
+  padding-left: calc(50% - 10px);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  text-align: left;
+}

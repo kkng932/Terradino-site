@@ -6,3 +6,36 @@
 
 - 게임: Unity 6, C# · 1인 개발 · 2025.10 – 진행 중 · Android 출시 예정 (iOS 예정)
 - 역할: 기획 · 디자인 · 개발
+
+## 구조
+
+```
+index.html
+css/
+  base.css          디자인 토큰, 리셋, 공통 스타일
+  layout.css        고정 화면, 실험실 배경, 클립보드, 테라리움
+  components.css    문서 안 요소 (표, 카드, 칩, 이미지, 버튼)
+  noa.css           알 · 노아 리그 · 말풍선 애니메이션
+js/
+  main.js           진입점, 모듈 연결
+  config.js         연출 타이밍과 문구
+  hatch.js          알 터치 → 부화 흐름
+  noa/
+    noa.js          노아 Idle ↔ Walk 배회, 대화
+    rig.js          파츠 데이터로 리그 DOM 조립
+    rig-data.js     정면·측면 파츠 좌표와 레이어 순서
+  utils/
+    timer-group.js  타이머 묶음 관리
+assets/
+```
+
+화면 단계는 `.stage`의 `data-phase`(`egg` → `hatching` → `done`)로, 노아 상태는 `data-mode`(`idle` | `walk`)로 전환하고 실제 모습은 CSS가 담당합니다.
+
+## 로컬 실행
+
+ES 모듈을 사용하기 때문에 `index.html`을 파일로 바로 열면 스크립트가 동작하지 않습니다. 로컬 서버로 열어 주세요.
+
+```bash
+python -m http.server 8000
+# 또는 VS Code Live Server
+```

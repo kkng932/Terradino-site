@@ -1,9 +1,21 @@
 import { HatchFlow } from './hatch.js';
+import { getLang, initI18n, onLangChange, setLang } from './i18n/i18n.js';
 import { Noa } from './noa/noa.js';
 
 const $ = (name) => document.querySelector(`[data-js="${name}"]`);
 
 const stage = document.querySelector('.stage');
+
+// 언어는 다른 모듈보다 먼저 정해 둔다
+initI18n();
+
+const langButtons = document.querySelectorAll('[data-lang]');
+const syncLangButtons = () => {
+  langButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.lang === getLang())));
+};
+langButtons.forEach((button) => button.addEventListener('click', () => setLang(button.dataset.lang)));
+onLangChange(syncLangButtons);
+syncLangButtons();
 
 const hatch = new HatchFlow({
   stage,

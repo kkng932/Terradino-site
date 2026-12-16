@@ -422,3 +422,46 @@
   background: var(--color-ink);
   color: var(--color-white);
 }
+
+/* 언어 전환 (알 화면·본문 모두에서 보이도록 stage 오른쪽 위에 고정)
+   ========================================================================== */
+
+.lang-switch {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 10;
+  display: flex;
+  padding: 3px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-white);
+}
+
+.lang-switch__option {
+  min-width: 40px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.lang-switch__option[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-white);
+}
+
+/* 영어는 키워드("Abstraction")가 길어서 요약 표 왼쪽 칸을 넓힌다 */
+:lang(en) .summary__key {
+  flex-basis: 124px;
+}
+
+@media (max-width: 520px) {
+  :lang(en) .summary__key {
+    flex-basis: 104px;
+  }
+}

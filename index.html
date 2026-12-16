@@ -3,13 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>아기 공룡 키우기 · 강소현 Unity 클라이언트 포트폴리오</title>
+  <title data-i18n="meta.title">아기 공룡 키우기 · 강소현 Unity 클라이언트 포트폴리오</title>
   <meta name="description" content="손 안의 작은 테라리움에서 공룡 알을 깨우고 키우는 모바일 방치형 육성 시뮬레이션 '아기 공룡 키우기' — 1인 개발. Unity 6, C#, VContainer, ChatGPT API.">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="아기 공룡 키우기 · 강소현 포트폴리오">
   <meta property="og:description" content="손 안의 작은 테라리움에서 공룡 알을 깨우고 키우는 모바일 육성 시뮬레이션 · 1인 개발 · Unity 6, C#">
   <meta property="og:image" content="assets/media/og.png">
+
+  <link rel="alternate" hreflang="ko" href="?lang=ko">
+  <link rel="alternate" hreflang="en" href="?lang=en">
 
   <link rel="icon" href="assets/noa/egg.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,6 +28,12 @@
 </head>
 <body>
   <div class="stage" data-phase="egg">
+
+    <!-- 언어 전환 -->
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button class="lang-switch__option" type="button" data-lang="ko" lang="ko">KO</button>
+      <button class="lang-switch__option" type="button" data-lang="en" lang="en">EN</button>
+    </div>
 
     <!-- 실험실 배경 -->
     <div class="lab" aria-hidden="true">
@@ -45,29 +54,29 @@
 
           <header class="site-header">
             <p class="site-header__id">
-              <span class="site-header__name">강소현</span>
-              <span class="site-header__role">Unity 클라이언트 개발자</span>
+              <span class="site-header__name" data-i18n="profile.name">강소현</span>
+              <span class="site-header__role" data-i18n="profile.role">Unity 클라이언트 개발자</span>
             </p>
-            <nav class="site-nav" aria-label="외부 링크">
+            <nav class="site-nav" aria-label="외부 링크" data-i18n-aria-label="nav.label">
               <a href="https://app.notion.com/p/Unity-39c05c37fead80279992e32bc8d32e9d" target="_blank" rel="noopener">Notion</a>
-              <a href="https://dev-dino.tistory.com/" target="_blank" rel="noopener">기술 블로그</a>
+              <a href="https://dev-dino.tistory.com/" target="_blank" rel="noopener" data-i18n="nav.blog">기술 블로그</a>
             </nav>
           </header>
 
           <main class="paper__main">
 
             <section class="section section--intro">
-              <p class="eyebrow">1인 개발 · 기획 · 디자인 · 개발</p>
-              <h1 class="project-title">아기 공룡 키우기 <span class="project-title__en">Terradino</span></h1>
-              <p class="lead">작은 유리 속에서, 잊힌 생명이 다시 숨을 쉰다.</p>
-              <p class="text text--large">손 안의 작은 테라리움에서 공룡 알을 깨우고 키우는 모바일 방치형 육성 시뮬레이션입니다. 돌봄·대화·꾸미기로 애정도를 쌓으면 공룡이 유체 → 아성체 → 성체로 자랍니다.</p>
+              <p class="eyebrow" data-i18n="intro.eyebrow">1인 개발 · 기획 · 디자인 · 개발</p>
+              <h1 class="project-title" data-i18n="intro.title">아기 공룡 키우기 <span class="project-title__en">Terradino</span></h1>
+              <p class="lead" data-i18n="intro.lead">작은 유리 속에서, 잊힌 생명이 다시 숨을 쉰다.</p>
+              <p class="text text--large" data-i18n="intro.body">손 안의 작은 테라리움에서 공룡 알을 깨우고 키우는 모바일 방치형 육성 시뮬레이션입니다. 돌봄·대화·꾸미기로 애정도를 쌓으면 공룡이 유체 → 아성체 → 성체로 자랍니다.</p>
 
               <table class="info-table">
                 <tbody>
-                  <tr><th scope="row">역할</th><td>1인 개발 <span class="info-table__sub">(기획 · 디자인 · 개발)</span></td></tr>
-                  <tr><th scope="row">기간</th><td>2025.10 – 진행 중</td></tr>
-                  <tr><th scope="row">엔진 · 언어</th><td>Unity 6, C# <span class="info-table__sub">(6000.3.10f1)</span></td></tr>
-                  <tr><th scope="row">플랫폼</th><td>Android <span class="info-table__sub">(Google Play · iOS 예정)</span></td></tr>
+                  <tr><th scope="row" data-i18n="info.role">역할</th><td data-i18n="info.roleValue">1인 개발 <span class="info-table__sub">(기획 · 디자인 · 개발)</span></td></tr>
+                  <tr><th scope="row" data-i18n="info.period">기간</th><td data-i18n="info.periodValue">2025.10 – 진행 중</td></tr>
+                  <tr><th scope="row" data-i18n="info.engine">엔진 · 언어</th><td>Unity 6, C# <span class="info-table__sub">(6000.3.10f1)</span></td></tr>
+                  <tr><th scope="row" data-i18n="info.platform">플랫폼</th><td data-i18n="info.platformValue">Android <span class="info-table__sub">(Google Play · iOS 예정)</span></td></tr>
                 </tbody>
               </table>
 
@@ -81,186 +90,186 @@
               </ul>
 
               <figure class="figure figure--center">
-                <img class="play-capture" src="assets/media/play.gif" alt="게임 플레이 화면: 테라리움 속 노아와 상호작용하는 모습">
-                <figcaption class="caption">인게임 플레이</figcaption>
+                <img class="play-capture" src="assets/media/play.gif" alt="게임 플레이 화면: 테라리움 속 노아와 상호작용하는 모습" data-i18n-alt="intro.playAlt">
+                <figcaption class="caption" data-i18n="intro.playCaption">인게임 플레이</figcaption>
               </figure>
             </section>
 
             <section class="section">
-              <p class="eyebrow">연구 기록 01</p>
-              <h2 class="section__title">핵심 성과</h2>
+              <p class="eyebrow" data-i18n="log.01">연구 기록 01</p>
+              <h2 class="section__title" data-i18n="results.title">핵심 성과</h2>
               <ul class="summary">
                 <li class="summary__item">
                   <span class="summary__key">DI</span>
                   <div>
-                    <p class="summary__title">매니저 생명주기 직접 통제</p>
-                    <p class="summary__desc">VContainer 부모-자식 Scope로 전역·씬별 시스템을 분리했습니다.</p>
+                    <p class="summary__title" data-i18n="results.di.title">매니저 생명주기 직접 통제</p>
+                    <p class="summary__desc" data-i18n="results.di.desc">VContainer 부모-자식 Scope로 전역·씬별 시스템을 분리했습니다.</p>
                   </div>
                 </li>
                 <li class="summary__item">
-                  <span class="summary__key">추상화</span>
+                  <span class="summary__key" data-i18n="results.ads.key">추상화</span>
                   <div>
-                    <p class="summary__title">광고 SDK 추상화</p>
-                    <p class="summary__desc">IAdService로 추상화해 SDK를 바꿔도 등록부만 수정하면 됩니다.</p>
+                    <p class="summary__title" data-i18n="results.ads.title">광고 SDK 추상화</p>
+                    <p class="summary__desc" data-i18n="results.ads.desc">IAdService로 추상화해 SDK를 바꿔도 등록부만 수정하면 됩니다.</p>
                   </div>
                 </li>
                 <li class="summary__item">
                   <span class="summary__key">90%+</span>
                   <div>
-                    <p class="summary__title">에셋 파이프라인 자동화</p>
-                    <p class="summary__desc">파츠 세팅과 데이터 변환을 자동화해 반복 작업을 90% 이상 줄였습니다.</p>
+                    <p class="summary__title" data-i18n="results.auto.title">에셋 파이프라인 자동화</p>
+                    <p class="summary__desc" data-i18n="results.auto.desc">파츠 세팅과 데이터 변환을 자동화해 반복 작업을 90% 이상 줄였습니다.</p>
                   </div>
                 </li>
               </ul>
             </section>
 
             <section class="section">
-              <p class="eyebrow">연구 기록 02</p>
-              <h2 class="section__title">아키텍처</h2>
+              <p class="eyebrow" data-i18n="log.02">연구 기록 02</p>
+              <h2 class="section__title" data-i18n="arch.title">아키텍처</h2>
 
               <article class="card">
-                <h3 class="card__title">VContainer 부모-자식 Scope</h3>
+                <h3 class="card__title" data-i18n="arch.scope.title">VContainer 부모-자식 Scope</h3>
                 <div class="issue">
-                  <span class="badge">문제</span>
-                  <p>씬 전환 시 싱글톤 초기화 순서가 꼬여 데이터 매니저에서 null 참조가 발생했습니다. Init 씬에서 미리 초기화해 해결했지만, 특정 씬에서만 쓰는 매니저까지 메모리에 계속 남았습니다.</p>
+                  <span class="badge" data-i18n="badge.problem">문제</span>
+                  <p data-i18n="arch.scope.problem">씬 전환 시 싱글톤 초기화 순서가 꼬여 데이터 매니저에서 null 참조가 발생했습니다. Init 씬에서 미리 초기화해 해결했지만, 특정 씬에서만 쓰는 매니저까지 메모리에 계속 남았습니다.</p>
                 </div>
                 <div class="issue">
-                  <span class="badge badge--solved">해결</span>
-                  <p>전역 시스템은 Root Scope인 ProjectLifetimeScope에, 씬 전용 시스템은 각 씬의 자식 Scope에 등록했습니다. 씬 전용 매니저는 이제 씬과 함께 생성되고 해제됩니다.</p>
+                  <span class="badge badge--solved" data-i18n="badge.solution">해결</span>
+                  <p data-i18n="arch.scope.solution">전역 시스템은 Root Scope인 ProjectLifetimeScope에, 씬 전용 시스템은 각 씬의 자식 Scope에 등록했습니다. 씬 전용 매니저는 이제 씬과 함께 생성되고 해제됩니다.</p>
                 </div>
 
                 <div class="scope-tree">
                   <div class="scope-tree__node">
-                    <p class="mono-label">ProjectLifetimeScope · 전역 (부모)</p>
+                    <p class="mono-label" data-i18n="arch.scope.root">ProjectLifetimeScope · 전역 (부모)</p>
                     <ul class="chip-list chip-list--tight">
                       <li class="chip">TableDataManager</li>
                       <li class="chip">GameDataManager</li>
                       <li class="chip">Translator</li>
                       <li class="chip">IEventBus</li>
                       <li class="chip">ICloudSaveService</li>
-                      <li class="chip">외 6개</li>
+                      <li class="chip" data-i18n="arch.scope.more6">외 6개</li>
                     </ul>
                   </div>
                   <div class="scope-tree__children">
                     <div class="scope-tree__node scope-tree__node--child">
-                      <p class="mono-label">InitSceneScope · 자식</p>
+                      <p class="mono-label" data-i18n="arch.scope.init">InitSceneScope · 자식</p>
                       <ul class="chip-list chip-list--tight">
                         <li class="chip">InitSceneManager</li>
                       </ul>
                     </div>
                     <div class="scope-tree__node scope-tree__node--child">
-                      <p class="mono-label">PlaySceneScope · 자식</p>
+                      <p class="mono-label" data-i18n="arch.scope.play">PlaySceneScope · 자식</p>
                       <ul class="chip-list chip-list--tight">
                         <li class="chip">QuestManager</li>
                         <li class="chip">EconomyManager</li>
                         <li class="chip">InventoryManager</li>
                         <li class="chip">DinoFactory</li>
                         <li class="chip">IAdService</li>
-                        <li class="chip">외 11개</li>
+                        <li class="chip" data-i18n="arch.scope.more11">외 11개</li>
                       </ul>
                     </div>
                   </div>
                 </div>
 
-                <a class="text-link" href="https://dev-dino.tistory.com/39" target="_blank" rel="noopener">블로그: DI 적용기 →</a>
+                <a class="text-link" href="https://dev-dino.tistory.com/39" target="_blank" rel="noopener" data-i18n="arch.scope.link">블로그: DI 적용기 →</a>
               </article>
 
               <article class="card">
-                <h3 class="card__title">광고 SDK 추상화 · IAdService</h3>
+                <h3 class="card__title" data-i18n="arch.ads.title">광고 SDK 추상화 · IAdService</h3>
                 <div class="issue">
-                  <span class="badge">문제</span>
-                  <p>이전 프로젝트에서 AdMob을 Unity Ads로 교체할 때, 싱글톤으로 직접 참조하던 광고 코드가 곳곳에 흩어져 있어 모두 고쳐야 했습니다.</p>
+                  <span class="badge" data-i18n="badge.problem">문제</span>
+                  <p data-i18n="arch.ads.problem">이전 프로젝트에서 AdMob을 Unity Ads로 교체할 때, 싱글톤으로 직접 참조하던 광고 코드가 곳곳에 흩어져 있어 모두 고쳐야 했습니다.</p>
                 </div>
                 <div class="issue">
-                  <span class="badge badge--solved">해결</span>
-                  <p>광고 SDK를 IAdService 인터페이스로 추상화해 컨테이너에 등록했습니다. 광고 플랫폼을 바꿔도 사용하는 쪽 코드는 그대로 두고 등록부만 수정하면 됩니다.</p>
+                  <span class="badge badge--solved" data-i18n="badge.solution">해결</span>
+                  <p data-i18n="arch.ads.solution">광고 SDK를 IAdService 인터페이스로 추상화해 컨테이너에 등록했습니다. 광고 플랫폼을 바꿔도 사용하는 쪽 코드는 그대로 두고 등록부만 수정하면 됩니다.</p>
                 </div>
               </article>
 
               <article class="card">
-                <h3 class="card__title">제네릭 IEventBus</h3>
+                <h3 class="card__title" data-i18n="arch.bus.title">제네릭 IEventBus</h3>
                 <div class="issue">
-                  <span class="badge">문제</span>
-                  <p>이전 프로젝트의 업적 시스템은 object 기반 이벤트 버스였습니다. 이번에는 알 터치 업적처럼 호출 빈도가 훨씬 높아, 박싱/언박싱으로 인한 GC 스파이크가 우려됐습니다.</p>
+                  <span class="badge" data-i18n="badge.problem">문제</span>
+                  <p data-i18n="arch.bus.problem">이전 프로젝트의 업적 시스템은 object 기반 이벤트 버스였습니다. 이번에는 알 터치 업적처럼 호출 빈도가 훨씬 높아, 박싱/언박싱으로 인한 GC 스파이크가 우려됐습니다.</p>
                 </div>
                 <div class="issue">
-                  <span class="badge badge--solved">해결</span>
-                  <p>제네릭 기반 IEventBus로 바꿔 값 타입 이벤트를 박싱 없이 전달하도록 했습니다.</p>
+                  <span class="badge badge--solved" data-i18n="badge.solution">해결</span>
+                  <p data-i18n="arch.bus.solution">제네릭 기반 IEventBus로 바꿔 값 타입 이벤트를 박싱 없이 전달하도록 했습니다.</p>
                 </div>
-                <a class="text-link" href="https://dev-dino.tistory.com/43" target="_blank" rel="noopener">블로그: Event Bus 적용기 →</a>
-              </article>
-            </section>
-
-            <section class="section">
-              <p class="eyebrow">연구 기록 03</p>
-              <h2 class="section__title">리소스 · UI</h2>
-
-              <article class="card">
-                <h3 class="card__title">Addressables 리소스 관리</h3>
-                <p class="text">성장 단계별 Prefab과 테이블 데이터를 Addressables로 관리하는 구조를 학습 목적으로 적용했습니다.</p>
-              </article>
-
-              <article class="card">
-                <h3 class="card__title">UI 모듈화</h3>
-                <p class="text">팝업이 아래에서 올라오는 공통 연출은 추상 클래스에 두고, 상점 영수증 갱신이나 카테고리 탭 전환 같은 개별 기능은 별도 클래스로 나눴습니다. 공통 연출은 여러 팝업에서 재사용합니다.</p>
+                <a class="text-link" href="https://dev-dino.tistory.com/43" target="_blank" rel="noopener" data-i18n="arch.bus.link">블로그: Event Bus 적용기 →</a>
               </article>
             </section>
 
             <section class="section">
-              <p class="eyebrow">연구 기록 04</p>
-              <h2 class="section__title">자동화 툴</h2>
+              <p class="eyebrow" data-i18n="log.03">연구 기록 03</p>
+              <h2 class="section__title" data-i18n="ui.title">리소스 · UI</h2>
 
               <article class="card">
-                <h3 class="card__title">스프레드시트 → ScriptableObject</h3>
+                <h3 class="card__title" data-i18n="ui.addr.title">Addressables 리소스 관리</h3>
+                <p class="text" data-i18n="ui.addr.body">성장 단계별 Prefab과 테이블 데이터를 Addressables로 관리하는 구조를 학습 목적으로 적용했습니다.</p>
+              </article>
+
+              <article class="card">
+                <h3 class="card__title" data-i18n="ui.module.title">UI 모듈화</h3>
+                <p class="text" data-i18n="ui.module.body">팝업이 아래에서 올라오는 공통 연출은 추상 클래스에 두고, 상점 영수증 갱신이나 카테고리 탭 전환 같은 개별 기능은 별도 클래스로 나눴습니다. 공통 연출은 여러 팝업에서 재사용합니다.</p>
+              </article>
+            </section>
+
+            <section class="section">
+              <p class="eyebrow" data-i18n="log.04">연구 기록 04</p>
+              <h2 class="section__title" data-i18n="tools.title">자동화 툴</h2>
+
+              <article class="card">
+                <h3 class="card__title" data-i18n="tools.sheet.title">스프레드시트 → ScriptableObject</h3>
                 <div class="issue">
-                  <span class="badge">문제</span>
-                  <p>이전 프로젝트에서는 데이터 필드가 추가·수정될 때마다 파싱 코드를 직접 고쳐야 했고, 필드가 늘수록 관리 포인트도 함께 늘었습니다.</p>
+                  <span class="badge" data-i18n="badge.problem">문제</span>
+                  <p data-i18n="tools.sheet.problem">이전 프로젝트에서는 데이터 필드가 추가·수정될 때마다 파싱 코드를 직접 고쳐야 했고, 필드가 늘수록 관리 포인트도 함께 늘었습니다.</p>
                 </div>
                 <div class="issue">
-                  <span class="badge badge--solved">해결</span>
-                  <p>C# Reflection으로 구글 스프레드시트를 ScriptableObject로 자동 변환하는 툴을 만들었습니다. 필드가 늘어도 파싱 코드는 고치지 않고, 메뉴 한 번으로 모든 테이블을 갱신합니다.</p>
+                  <span class="badge badge--solved" data-i18n="badge.solution">해결</span>
+                  <p data-i18n="tools.sheet.solution">C# Reflection으로 구글 스프레드시트를 ScriptableObject로 자동 변환하는 툴을 만들었습니다. 필드가 늘어도 파싱 코드는 고치지 않고, 메뉴 한 번으로 모든 테이블을 갱신합니다.</p>
                 </div>
                 <ol class="flow">
                   <li class="chip">Sheets</li>
                   <li class="chip">TSV Fetch</li>
-                  <li class="chip">Reflection 파싱</li>
+                  <li class="chip" data-i18n="tools.sheet.parse">Reflection 파싱</li>
                   <li class="chip">ScriptableObject</li>
                 </ol>
-                <a class="text-link" href="https://dev-dino.tistory.com/51" target="_blank" rel="noopener">블로그: 스프레드시트 변환 툴 →</a>
+                <a class="text-link" href="https://dev-dino.tistory.com/51" target="_blank" rel="noopener" data-i18n="tools.sheet.link">블로그: 스프레드시트 변환 툴 →</a>
               </article>
 
               <article class="card">
-                <h3 class="card__title">공룡 파츠 Sprite Tool</h3>
+                <h3 class="card__title" data-i18n="tools.sprite.title">공룡 파츠 Sprite Tool</h3>
                 <div class="issue">
-                  <span class="badge">문제</span>
-                  <p>수백 개의 공룡 파츠를 손으로 세팅하다 보니 본 정보나 명명 규칙을 한두 개씩 틀렸고, 시간도 오래 걸렸습니다.</p>
+                  <span class="badge" data-i18n="badge.problem">문제</span>
+                  <p data-i18n="tools.sprite.problem">수백 개의 공룡 파츠를 손으로 세팅하다 보니 본 정보나 명명 규칙을 한두 개씩 틀렸고, 시간도 오래 걸렸습니다.</p>
                 </div>
                 <div class="issue">
-                  <span class="badge badge--solved">해결</span>
-                  <p>임포트 설정, 명명 규칙에 따른 정리, Sprite Library 할당을 에디터 툴로 자동화했습니다. 같은 파츠의 색 변형에는 리깅 정보(본 이름·위치·회전)를 버튼 한 번으로 복사해, 반복 작업을 90% 이상 줄였습니다.</p>
+                  <span class="badge badge--solved" data-i18n="badge.solution">해결</span>
+                  <p data-i18n="tools.sprite.solution">임포트 설정, 명명 규칙에 따른 정리, Sprite Library 할당을 에디터 툴로 자동화했습니다. 같은 파츠의 색 변형에는 리깅 정보(본 이름·위치·회전)를 버튼 한 번으로 복사해, 반복 작업을 90% 이상 줄였습니다.</p>
                 </div>
-                <p class="mono-label">Noa1_1_Front_Arm_L.png · 공룡+색_성장_방향_파츠</p>
+                <p class="mono-label" data-i18n="tools.sprite.naming">Noa1_1_Front_Arm_L.png · 공룡+색_성장_방향_파츠</p>
                 <figure class="figure">
-                  <img class="screenshot" src="assets/media/sprite_tool.png" alt="Sprite Tool 창과, 버튼 한 번으로 세 가지 색 파츠에 같은 리깅 정보가 복사된 결과">
-                  <figcaption class="caption">‘리깅 정보 같은 파츠에 복붙하기’ · 색 변형 파츠에 본 정보를 한 번에 복사</figcaption>
+                  <img class="screenshot" src="assets/media/sprite_tool.png" alt="Sprite Tool 창과, 버튼 한 번으로 세 가지 색 파츠에 같은 리깅 정보가 복사된 결과" data-i18n-alt="tools.sprite.alt">
+                  <figcaption class="caption" data-i18n="tools.sprite.caption">‘리깅 정보 같은 파츠에 복붙하기’ · 색 변형 파츠에 본 정보를 한 번에 복사</figcaption>
                 </figure>
               </article>
             </section>
 
             <section class="section">
-              <p class="eyebrow">연구 기록 05</p>
-              <h2 class="section__title">대화 시스템 · 로컬라이징</h2>
+              <p class="eyebrow" data-i18n="log.05">연구 기록 05</p>
+              <h2 class="section__title" data-i18n="talk.title">대화 시스템 · 로컬라이징</h2>
 
               <article class="card">
-                <h3 class="card__title">ChatGPT API 대화 시스템</h3>
-                <p class="text">정해진 선택지 대신, 플레이어가 자유롭게 입력한 말에 공룡이 실시간으로 반응하도록 했습니다. 대답은 짧은 단어를 알파벳·기호로 바꾼 ‘공룡어’로 보여주고, 공룡마다 성격 프롬프트를 다르게 설정했습니다.</p>
-                <p class="text text--muted">대화 티켓을 소모하는 구조로 토큰 비용을 관리합니다.</p>
-                <p class="note">테라리움 속 노아를 눌러보세요.</p>
+                <h3 class="card__title" data-i18n="talk.gpt.title">ChatGPT API 대화 시스템</h3>
+                <p class="text" data-i18n="talk.gpt.body">정해진 선택지 대신, 플레이어가 자유롭게 입력한 말에 공룡이 실시간으로 반응하도록 했습니다. 대답은 짧은 단어를 알파벳·기호로 바꾼 ‘공룡어’로 보여주고, 공룡마다 성격 프롬프트를 다르게 설정했습니다.</p>
+                <p class="text text--muted" data-i18n="talk.gpt.cost">대화 티켓을 소모하는 구조로 토큰 비용을 관리합니다.</p>
+                <p class="note" data-i18n="talk.gpt.try">테라리움 속 노아를 눌러보세요.</p>
               </article>
 
               <article class="card">
-                <h3 class="card__title">글로벌 출시 대비 로컬라이제이션</h3>
-                <p class="text">게임 내 모든 텍스트를 localizationId 테이블로 구조화해 한국어·영어·일본어를 관리합니다. Translator가 키로 문장을 찾아 인자를 채우고, 한국어일 때는 조사(이/가 등)를 따로 처리합니다.</p>
+                <h3 class="card__title" data-i18n="talk.loc.title">글로벌 출시 대비 로컬라이제이션</h3>
+                <p class="text" data-i18n="talk.loc.body">게임 내 모든 텍스트를 localizationId 테이블로 구조화해 한국어·영어·일본어를 관리합니다. Translator가 키로 문장을 찾아 인자를 채우고, 한국어일 때는 조사(이/가 등)를 따로 처리합니다.</p>
                 <ul class="chip-list">
                   <li class="chip">kor</li>
                   <li class="chip">eng</li>
@@ -270,48 +279,48 @@
             </section>
 
             <section class="section">
-              <p class="eyebrow">연구 기록 06</p>
-              <h2 class="section__title">문서 관리</h2>
-              <p class="text">1인 개발이지만 팀 협업에 준하는 체계를 유지하려고 기획서와 기술 표준 가이드를 작성해 관리했습니다.</p>
+              <p class="eyebrow" data-i18n="log.06">연구 기록 06</p>
+              <h2 class="section__title" data-i18n="docs.title">문서 관리</h2>
+              <p class="text" data-i18n="docs.body">1인 개발이지만 팀 협업에 준하는 체계를 유지하려고 기획서와 기술 표준 가이드를 작성해 관리했습니다.</p>
 
               <article class="card">
-                <h3 class="card__title">기획서 일부</h3>
+                <h3 class="card__title" data-i18n="docs.plan.title">기획서 일부</h3>
                 <div class="gallery">
                   <figure class="figure">
-                    <a href="assets/docs/plan_states.png" target="_blank"><img class="screenshot" src="assets/docs/plan_states.png" alt="기획서 발췌: 공룡 AI 상태 구조(Idle, Hungry, Sick, Walk, Happy, Playful)와 우선순위"></a>
-                    <figcaption class="caption">공룡 AI 상태 구조</figcaption>
+                    <a href="assets/docs/plan_states.png" target="_blank"><img class="screenshot" src="assets/docs/plan_states.png" alt="기획서 발췌: 공룡 AI 상태 구조(Idle, Hungry, Sick, Walk, Happy, Playful)와 우선순위" data-i18n-alt="docs.plan.statesAlt"></a>
+                    <figcaption class="caption" data-i18n="docs.plan.states">공룡 AI 상태 구조</figcaption>
                   </figure>
                   <figure class="figure">
-                    <a href="assets/docs/plan_screen.png" target="_blank"><img class="screenshot" src="assets/docs/plan_screen.png" alt="기획서 발췌: 메인 화면 시안과 화면 구성 설명"></a>
-                    <figcaption class="caption">메인 화면 구성</figcaption>
+                    <a href="assets/docs/plan_screen.png" target="_blank"><img class="screenshot" src="assets/docs/plan_screen.png" alt="기획서 발췌: 메인 화면 시안과 화면 구성 설명" data-i18n-alt="docs.plan.screenAlt"></a>
+                    <figcaption class="caption" data-i18n="docs.plan.screen">메인 화면 구성</figcaption>
                   </figure>
                 </div>
               </article>
 
               <article class="card">
-                <h3 class="card__title">기술 표준 가이드 일부</h3>
+                <h3 class="card__title" data-i18n="docs.tech.title">기술 표준 가이드 일부</h3>
                 <div class="gallery">
                   <figure class="figure">
-                    <a href="assets/docs/tech_naming.png" target="_blank"><img class="screenshot" src="assets/docs/tech_naming.png" alt="기술 가이드 발췌: 공룡 파츠 에셋 명명 규칙과 임포트 설정"></a>
-                    <figcaption class="caption">에셋 명명 · 임포트 규칙</figcaption>
+                    <a href="assets/docs/tech_naming.png" target="_blank"><img class="screenshot" src="assets/docs/tech_naming.png" alt="기술 가이드 발췌: 공룡 파츠 에셋 명명 규칙과 임포트 설정" data-i18n-alt="docs.tech.namingAlt"></a>
+                    <figcaption class="caption" data-i18n="docs.tech.naming">에셋 명명 · 임포트 규칙</figcaption>
                   </figure>
                   <figure class="figure">
-                    <a href="assets/docs/tech_data.png" target="_blank"><img class="screenshot" src="assets/docs/tech_data.png" alt="기술 가이드 발췌: 스프레드시트 데이터 관리 워크플로우"></a>
-                    <figcaption class="caption">데이터 관리 워크플로우</figcaption>
+                    <a href="assets/docs/tech_data.png" target="_blank"><img class="screenshot" src="assets/docs/tech_data.png" alt="기술 가이드 발췌: 스프레드시트 데이터 관리 워크플로우" data-i18n-alt="docs.tech.dataAlt"></a>
+                    <figcaption class="caption" data-i18n="docs.tech.data">데이터 관리 워크플로우</figcaption>
                   </figure>
                 </div>
               </article>
-              <p class="note">이미지를 누르면 크게 볼 수 있습니다.</p>
+              <p class="note" data-i18n="docs.note">이미지를 누르면 크게 볼 수 있습니다.</p>
             </section>
 
           </main>
 
           <footer class="site-footer">
-            <p class="site-footer__name">강소현</p>
-            <p class="text text--muted">Unity 클라이언트 개발자 · kkng93279@naver.com</p>
+            <p class="site-footer__name" data-i18n="profile.name">강소현</p>
+            <p class="text text--muted"><span data-i18n="profile.role">Unity 클라이언트 개발자</span> · kkng93279@naver.com</p>
             <div class="site-footer__actions">
-              <a class="button" href="https://app.notion.com/p/Unity-39c05c37fead80279992e32bc8d32e9d" target="_blank" rel="noopener">Notion 포트폴리오</a>
-              <button class="button button--solid" type="button" data-js="reset">알로 돌아가기</button>
+              <a class="button" href="https://app.notion.com/p/Unity-39c05c37fead80279992e32bc8d32e9d" target="_blank" rel="noopener" data-i18n="footer.notion">Notion 포트폴리오</a>
+              <button class="button button--solid" type="button" data-js="reset" data-i18n="footer.reset">알로 돌아가기</button>
             </div>
           </footer>
 
@@ -321,7 +330,7 @@
 
     <!-- 알 화면 안내 문구 -->
     <div class="intro">
-      <p class="intro__code">TERRA PROJECT · 개체 코드 NOA</p>
+      <p class="intro__code" data-i18n="egg.code">TERRA PROJECT · 개체 코드 NOA</p>
       <p class="intro__title" data-js="intro-title">안에서 작은 심장이 두근거려요...</p>
       <p class="intro__hint" data-js="intro-hint">알을 톡톡 두드려 보세요 · 3번 남았어요</p>
       <div class="tap-dots" aria-hidden="true">
@@ -338,7 +347,7 @@
       </div>
 
       <div class="egg">
-        <button class="egg__button is-breathing" type="button" data-js="egg" aria-label="알 두드리기">
+        <button class="egg__button is-breathing" type="button" data-js="egg" aria-label="알 두드리기" data-i18n-aria-label="egg.tapLabel">
           <img src="assets/noa/egg.png" alt="">
         </button>
       </div>
@@ -350,7 +359,7 @@
         </div>
         <div class="noa__shadow" aria-hidden="true"></div>
         <div class="noa__body">
-          <button class="noa__button" type="button" data-js="noa-button" aria-label="노아에게 말 걸기">
+          <button class="noa__button" type="button" data-js="noa-button" aria-label="노아에게 말 걸기" data-i18n-aria-label="noa.talkLabel">
             <!-- 정면(Idle) · 측면(Walk) 리그는 js/noa/rig.js에서 생성 -->
             <div class="noa__flip" data-js="noa-rigs"></div>
           </button>
@@ -358,7 +367,7 @@
       </div>
 
       <div class="tank__glass" aria-hidden="true"></div>
-      <p class="tank__hint">노아를 클릭해보세요!</p>
+      <p class="tank__hint" data-i18n="noa.hint">노아를 클릭해보세요!</p>
     </div>
 
   </div>

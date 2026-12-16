@@ -1,4 +1,5 @@
-import { EGG_MESSAGES, HATCH, HATCHED_MESSAGE } from './config.js';
+import { HATCH } from './config.js';
+import { onLangChange, t } from './i18n/i18n.js';
 import { TimerGroup } from './utils/timer-group.js';
 
 const EGG_STATES = ['is-breathing', 'is-wiggle-left', 'is-wiggle-right', 'is-wiggle-fast'];
@@ -21,6 +22,7 @@ export class HatchFlow {
     this.#dots = dots;
 
     egg.addEventListener('click', () => this.#tap());
+    onLangChange(() => this.#render());
     this.#render();
   }
 
@@ -63,14 +65,15 @@ export class HatchFlow {
     this.#dots.forEach((dot, i) => dot.classList.toggle('is-filled', i < this.#taps));
 
     if (this.phase === 'hatching') {
-      this.#title.textContent = HATCHED_MESSAGE.title;
-      this.#hint.textContent = HATCHED_MESSAGE.hint;
+      this.#title.textContent = t('egg.hatchedTitle');
+      this.#hint.textContent = t('egg.hatchedHint');
       return;
     }
 
     const remaining = Math.max(HATCH.tapsToHatch - this.#taps, 0);
-    this.#title.textContent = EGG_MESSAGES[Math.min(this.#taps, EGG_MESSAGES.length - 1)];
-    this.#hint.textContent = `알을 톡톡 두드려 보세요 · ${remaining}번 남았어요`;
+    const messages = t('egg.messages');
+    this.#title.textContent = messages[Math.min(this.#taps, messages.length - 1)];
+    this.#hint.textContent = t('egg.hint', remaining);
   }
 
   reset() {

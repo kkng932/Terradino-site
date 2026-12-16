@@ -1,4 +1,5 @@
 import { TALK, WANDER } from '../config.js';
+import { t } from '../i18n/i18n.js';
 import { TimerGroup } from '../utils/timer-group.js';
 import { createRig } from './rig.js';
 import { FRONT_RIG, SIDE_RIG } from './rig-data.js';
@@ -73,7 +74,7 @@ export class Noa {
   #showThinking(dotCount) {
     this.#speechText.classList.add('is-thinking');
     this.#speechText.textContent = '.'.repeat(dotCount);
-    this.#speech.setAttribute('aria-label', '생각하는 중');
+    this.#speech.setAttribute('aria-label', t('noa.thinking'));
   }
 
   #showAnswer(word) {

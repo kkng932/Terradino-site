@@ -2,9 +2,9 @@
 // 알 문구는 게임 Localization 테이블의 eng 컬럼 기준.
 
 export default {
-  'meta.title': 'Terradino · Sohyun Kang, Unity Client Developer',
+  'meta.title': 'Terradino · Sohyeon Kang, Unity Client Developer',
 
-  'profile.name': 'Sohyun Kang',
+  'profile.name': 'Sohyeon Kang',
   'profile.role': 'Unity Client Developer',
   'nav.label': 'External links',
   'nav.blog': 'Tech Blog (KR)',
